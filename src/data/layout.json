@@ -1,0 +1,78 @@
+{
+  "layout": {
+    "header": {
+      "navigation": [
+        {
+          "id": "home",
+          "title": "Home",
+          "href": "/"
+        },
+        {
+          "id": "services",
+          "title": "Services",
+          "dropdown": [
+            {
+              "category": "Services",
+              "items": [
+                {
+                  "label": "Web Development",
+                  "href": "/web-development"
+                },
+                {
+                  "label": "Mobile Development",
+                  "href": "/mobile-development"
+                },
+                {
+                  "label": "UI/UX Design",
+                  "href": "/ui-ux-design"
+                },
+                {
+                  "label": "SEO",
+                  "href": "/seo"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "copyright": "Copyright © 2026 vivekcsein",
+      "links": [
+        {
+          "id": "vivekcsein",
+          "title": "vivekcsein",
+          "items": [
+            {
+              "label": "vivekcsein",
+              "href": "https://vivekcse.in",
+              "description": "Visit vivekcse.in for custom websites and portfolios."
+            }
+          ]
+        },
+        {
+          "id": "services",
+          "title": "Services",
+          "items": [
+            {
+              "label": "Web Development",
+              "href": "/web-development"
+            },
+            {
+              "label": "Mobile Development",
+              "href": "/mobile-development"
+            },
+            {
+              "label": "UI/UX Design",
+              "href": "/ui-ux-design"
+            },
+            {
+              "label": "SEO",
+              "href": "/seo"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
