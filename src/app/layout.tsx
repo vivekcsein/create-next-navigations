@@ -33,7 +33,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           {themeInitScript}
         </Script>
       </head>
-      <body suppressHydrationWarning={true}>
+      <body suppressHydrationWarning={true} className="relative">
         <AppClientLayout>
           <AppServerLayout>{children}</AppServerLayout>
         </AppClientLayout>

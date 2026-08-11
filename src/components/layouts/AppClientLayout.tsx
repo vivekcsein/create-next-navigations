@@ -1,4 +1,5 @@
 "use client";
+import NavigationProvider from "../providers/NavigationProvider";
 import ThemeProvider from "../providers/ThemeProvider";
 
 interface AppClientLayoutProps {
@@ -7,7 +8,11 @@ interface AppClientLayoutProps {
 
 const AppClientLayout = (props: AppClientLayoutProps) => {
   const { children } = props;
-  return <ThemeProvider>{children}</ThemeProvider>;
+  return (
+    <ThemeProvider>
+      <NavigationProvider>{children}</NavigationProvider>
+    </ThemeProvider>
+  );
 };
 
 export default AppClientLayout;

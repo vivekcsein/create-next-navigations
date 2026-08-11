@@ -1,7 +1,6 @@
 import { getNavigationData } from "@/packages/api/api.fetch";
 import type { navigationDataType } from "@/types/navigation";
-import Footer from "./Footer";
-import Header from "./Header";
+import AppResponsiveLayout from "./AppResponsiveLayout";
 
 interface AppServerLayoutProps {
   children: React.ReactNode;
@@ -12,16 +11,13 @@ const AppServerLayout = async ({ children }: AppServerLayoutProps) => {
     layout: navigationDataType;
   };
 
-  console.log(navigationData);
-
   return (
-    <>
-      <Header />
-
-      <main className="min-h-screen w-full">{children}</main>
-
-      <Footer />
-    </>
+    <AppResponsiveLayout
+      headerData={navigationData.layout.header}
+      footerData={navigationData.layout.footer}
+    >
+      {children}
+    </AppResponsiveLayout>
   );
 };
 

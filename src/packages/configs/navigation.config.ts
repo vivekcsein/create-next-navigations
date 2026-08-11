@@ -95,7 +95,11 @@ const navigationData: navigationDataType = {
 
 export const navigationConfig = {
   /** Height (px) of the fixed global `Header`. Override per-instance via `NavigationLayoutShell`'s `headerOffsetPx` prop. */
-  headerOffsetPx: 80,
+  header: {
+    headerOffsetPx: 80,
+    height: "80px",
+    className: "h-20",
+  },
 
   mobileDrawer: {
     widthClass: "w-[80%] max-w-xs",
