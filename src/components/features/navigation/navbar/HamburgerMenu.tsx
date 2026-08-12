@@ -1,20 +1,50 @@
+"use client";
+
+import { cn } from "@/packages/utils/cn";
+
 interface HamburgerMenuProps {
-  mobileMenuOpen: boolean;
-  setMobileMenuOpen: (open: boolean) => void;
+  isOpen: boolean;
+  onToggle: () => void;
 }
 
-const HamburgerMenu = ({
-  mobileMenuOpen,
-  setMobileMenuOpen,
-}: HamburgerMenuProps) => {
+/**
+ * HamburgerMenu.tsx
+ * --------------------------------------------------------------
+ * The mobile nav trigger button itself (three bars -> X). Purely
+ * presentational + controlled — Header owns the "navbar" namespace
+ * state and passes `isOpen`/`onToggle` down, so this component has zero
+ * NavigationProvider awareness and could be reused for any drawer.
+ */
+const HamburgerMenu = ({ isOpen, onToggle }: HamburgerMenuProps) => {
   return (
     <button
       type="button"
-      className={`mobile-drawer-backdrop ${mobileMenuOpen ? "is-visible" : ""}`}
-      onClick={() => setMobileMenuOpen(false)}
-      aria-label="Close navigation menu"
-      tabIndex={mobileMenuOpen ? 0 : -1}
-    />
+      onClick={onToggle}
+      aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+      aria-expanded={isOpen}
+      className="relative flex size-10 shrink-0 items-center justify-center rounded-md text-foreground transition-colors hover:bg-accent/10"
+    >
+      <span className="relative flex h-4 w-5 flex-col justify-between">
+        <span
+          className={cn(
+            "h-0.5 w-full rounded-full bg-current transition-transform duration-300",
+            isOpen && "translate-y-[7px] rotate-45",
+          )}
+        />
+        <span
+          className={cn(
+            "h-0.5 w-full rounded-full bg-current transition-opacity duration-200",
+            isOpen && "opacity-0",
+          )}
+        />
+        <span
+          className={cn(
+            "h-0.5 w-full rounded-full bg-current transition-transform duration-300",
+            isOpen && "-translate-y-[7px] -rotate-45",
+          )}
+        />
+      </span>
+    </button>
   );
 };
 

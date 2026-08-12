@@ -17,6 +17,8 @@ const initialState: NavigationState = {
   activeDropdown: null,
   activeMobileCategory: null,
   mobileMenuOpen: false,
+  isCollapsed: false,
+  isMobileOpen: false,
 };
 
 /**
@@ -24,16 +26,18 @@ const initialState: NavigationState = {
  * --------------------------------------------------------------
  * Plain-object store, no React inside — deliberately NOT part of
  * `useAppStore` (packages/store/app.store.ts). Dropdown-hover and
- * accordion-open state is transient UI state scoped to a single Header
- * instance, not durable app-wide state; giving it its own store means a
- * dropdown hover never notifies the (unrelated) global store's
- * subscribers, and nothing here needs to survive a refresh (contrast
- * with useAppStore's `isSidebarCollapsed`, which is deliberately
- * persisted).
+ * accordion-open state is transient UI state scoped to a single
+ * navbar/sidebar instance, not durable app-wide state; giving it its own
+ * store means a dropdown hover never notifies the (unrelated) global
+ * store's subscribers, and nothing here needs to survive a refresh
+ * (contrast with useAppStore's `isSidebarCollapsed`, which is
+ * deliberately persisted).
  *
- * State is addressed by string key ("activeDropdown", "mobileMenuOpen",
- * ...) and listeners are registered per key, so a change to one slice
- * never notifies subscribers of an unrelated slice — see
+ * One `createNavigationStore()` call = one isolated namespace instance
+ * (e.g. "navbar" or "dashboard" — see NavigationProvider's registry).
+ * State within an instance is addressed by string key ("activeDropdown",
+ * "isCollapsed", ...) and listeners are registered per key, so a change
+ * to one slice never notifies subscribers of an unrelated slice — see
  * components/providers/NavigationProvider.tsx, which wires this into
  * `useSyncExternalStore` per-key.
  */

@@ -26,14 +26,14 @@ const OverviewSection = dynamic(
 );
 
 const TeamSection = dynamic(
-  () => import("@/components/features/dashboard/sections/OverviewSection"),
+  () => import("@/components/features/dashboard/sections/TeamSection"),
   {
     loading: LoadingPage,
   },
 );
 
 const SettingsSection = dynamic(
-  () => import("@/components/features/dashboard/sections/OverviewSection"),
+  () => import("@/components/features/dashboard/sections/SettingsSection"),
   {
     loading: LoadingPage,
   },

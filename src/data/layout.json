@@ -1,6 +1,11 @@
 {
   "layout": {
     "header": {
+      "logo": {
+        "src": "/logo.svg",
+        "alt": "logo",
+        "href": "/"
+      },
       "navigation": [
         {
           "id": "home",
@@ -14,22 +19,27 @@
             {
               "category": "Services",
               "items": [
-                {
-                  "label": "Web Development",
-                  "href": "/web-development"
-                },
+                { "label": "Web Development", "href": "/web-development" },
                 {
                   "label": "Mobile Development",
                   "href": "/mobile-development"
                 },
-                {
-                  "label": "UI/UX Design",
-                  "href": "/ui-ux-design"
-                },
-                {
-                  "label": "SEO",
-                  "href": "/seo"
-                }
+                { "label": "UI/UX Design", "href": "/ui-ux-design" },
+                { "label": "SEO", "href": "/seo" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "help",
+          "title": "Help",
+          "dropdown": [
+            {
+              "category": "Support",
+              "items": [
+                { "label": "FAQs", "href": "/help/faqs" },
+                { "label": "Contact Us", "href": "/help/contact" },
+                { "label": "Store Locator", "href": "/help/stores" }
               ]
             }
           ]
@@ -38,7 +48,7 @@
     },
     "footer": {
       "copyright": "Copyright © 2026 vivekcsein",
-      "links": [
+      "navigation": [
         {
           "id": "vivekcsein",
           "title": "vivekcsein",
@@ -54,22 +64,10 @@
           "id": "services",
           "title": "Services",
           "items": [
-            {
-              "label": "Web Development",
-              "href": "/web-development"
-            },
-            {
-              "label": "Mobile Development",
-              "href": "/mobile-development"
-            },
-            {
-              "label": "UI/UX Design",
-              "href": "/ui-ux-design"
-            },
-            {
-              "label": "SEO",
-              "href": "/seo"
-            }
+            { "label": "Web Development", "href": "/web-development" },
+            { "label": "Mobile Development", "href": "/mobile-development" },
+            { "label": "UI/UX Design", "href": "/ui-ux-design" },
+            { "label": "SEO", "href": "/seo" }
           ]
         }
       ]

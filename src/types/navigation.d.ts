@@ -1,7 +1,8 @@
 import type { IconSvgElement } from "@hugeicons/react";
 import type { ComponentType, CSSProperties } from "react";
 
-import type { LucideIconName } from "@/components/ui/images/LucideIcon";
+import type { AppIconsName } from "@/components/ui/images/AppIcons";
+import type { navigationConfig } from "@/packages/configs/navigation.config";
 
 /**
  * ---------------------------------------------------------------------------
@@ -19,7 +20,7 @@ export type NavigationItem = {
   href: string;
 
   /** Registry-safe Lucide icon name. */
-  icon?: LucideIconName;
+  icon?: AppIconsName;
 
   /** Whether the link points to an external destination. */
   external?: boolean;
@@ -134,20 +135,50 @@ export type NavigationTab = {
  *
  * This state should not be mixed with durable application state because it
  * represents the current state of a particular navigation/header instance.
+ *
+ * ONE shape is shared by every namespace ("navbar", "dashboard", a future
+ * "docs-header", ...). A navbar instance only ever touches the
+ * dropdown/drawer slices; a sidebar instance only ever touches the
+ * collapse/mobile-panel slices. Sharing the shape (instead of a distinct
+ * type per namespace) keeps `useNavigationAction(namespace)` a single
+ * generic hook instead of needing a namespace -> action-shape overload map.
  */
 export type NavigationState = {
-  /** ID of the currently open desktop dropdown. */
+  /** ID of the currently open desktop dropdown (mega-menu). */
   activeDropdown: string | null;
 
-  /** ID of the currently expanded mobile dropdown category. */
+  /** ID of the currently expanded mobile dropdown/accordion category. */
   activeMobileCategory: string | null;
 
   /** Whether the mobile navigation drawer is open. */
   mobileMenuOpen: boolean;
+
+  /** Whether a desktop sidebar is collapsed to an icon-only rail. */
+  isCollapsed: boolean;
+
+  /** Whether a mobile sidebar/panel drawer is open. */
+  isMobileOpen: boolean;
 };
 
 /** Available keys in NavigationState. */
 export type NavigationKey = keyof NavigationState;
+
+/**
+ * String key identifying which logical navigation instance a piece of UI
+ * state belongs to. `NavigationProvider` lazily creates one isolated store
+ * per namespace, so `useNavigationAction("navbar")` and
+ * `useNavigationAction("dashboard")` never share or clobber each other's
+ * state even though both read/write the same `NavigationState` shape.
+ *
+ * Derived from `navigationConfig.NAMESPACE` — the single source of truth
+ * for well-known namespace strings — so the two never drift apart. The
+ * `(string & {})` union member keeps those known values autocompletable
+ * while still allowing arbitrary ad hoc namespaces (e.g. "docs-header",
+ * "settings-sidebar") without a type-level allowlist edit every time.
+ */
+export type NavigationNamespace =
+  | navigationConfig["NAMESPACE"][keyof navigationConfig["NAMESPACE"]]
+  | (string & {});
 
 /**
  * ---------------------------------------------------------------------------

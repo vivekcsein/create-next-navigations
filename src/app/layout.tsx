@@ -4,7 +4,6 @@ import "@/styles/globals.css";
 import "@/styles/globals.scss";
 import Script from "next/script";
 import AppClientLayout from "@/components/layouts/AppClientLayout";
-import AppServerLayout from "@/components/layouts/AppServerLayout";
 import { cn } from "@/packages/utils/cn";
 import { themeInitScript } from "@/packages/utils/theme";
 
@@ -34,9 +33,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         </Script>
       </head>
       <body suppressHydrationWarning={true} className="relative">
-        <AppClientLayout>
-          <AppServerLayout>{children}</AppServerLayout>
-        </AppClientLayout>
+        <AppClientLayout>{children}</AppClientLayout>
       </body>
     </html>
   );
